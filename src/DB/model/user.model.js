@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { GenderEnum, ProviderEnum } from "../../common/enums/index.js";
+import { GenderEnum, ProviderEnum, RoleEnum } from "../../common/enums/index.js";
 
 const userSchema= new mongoose.Schema({
 
@@ -25,12 +25,22 @@ const userSchema= new mongoose.Schema({
 
    password:{
     type:String,
-    required:true
+    required:function(){
+        return this.provider==ProviderEnum.System
+    }
    },
     
    phone:String,
 
-    provider:{type:Number,enum:Object.values(ProviderEnum),default:ProviderEnum.System},
+    provider:{
+        type:Number,
+        enum:Object.values(ProviderEnum),
+        default:ProviderEnum.System},
+    role:{
+        type:Number,
+        enum:Object.values(RoleEnum),
+        default:RoleEnum.User},
+
    gender:{type:Number,enum:Object.values(GenderEnum),default:GenderEnum.Male},
    profilePicture:String,
    coverprofilePictures:[String],

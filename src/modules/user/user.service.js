@@ -1,20 +1,25 @@
 import jwt from 'jsonwebtoken'
 import { findOne } from "../../DB/database.repository.js"
 import { UserModel } from "../../DB/index.js"
-import { ACCESS_TOKEN_SECRET_KEY } from '../../../config/config.service.js'
+import { USER_ACCESS_TOKEN_SECRET_KEY,USER_REFRESH_TOKEN_SECRET_KEY } from '../../../config/config.service.js'
+import { createLoginCredentials, decodeToken, NotFoundException } from '../../common/utils/index.js'
+import { TokenTypeEnum } from '../../common/enums/security.enum.js'
 
 
-export const profile   = async(token)=>{
-    const decodeToken=jwt.decode(token)
-    console.log({decodeToken});
-    const verifiedData=jwt.verify(token,ACCESS_TOKEN_SECRET_KEY)
-    console.log({verifiedData});
-     
-    
+export const profile   = async(user)=>{
    
-    const account=await findOne({model:UserModel,filter:{_id:verifiedData.sub}})
-
-    return account
+     
+ 
+   
+    return user
 }
 
+export const rotateToken   = async(user,issuer)=>{
+    
 
+
+       return createLoginCredentials(user,issuer)
+     }
+     
+     
+   

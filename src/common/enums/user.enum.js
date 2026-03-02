@@ -8,3 +8,8 @@ export const ProviderEnum={
     System:0,
     Google: 1
 }
+
+export const RoleEnum={
+    User:0,
+    Admin: 1
+}
